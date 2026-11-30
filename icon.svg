@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="v7 mind: a pendulum above a river with two nuclei">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1220"/>
+  <path d="M32 11v13" stroke="#8fb4ff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M32 13c0 9 8 12 12 13" fill="none" stroke="#37507e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <circle cx="32" cy="28" r="4.6" fill="#8fb4ff"/>
+  <path d="M12 45c5-2.4 9 2.4 14 0s9 2.4 14 0 9 2.4 12 0" fill="none" stroke="#2f6feb" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="24" cy="52" r="2.5" fill="#e8b34a"/>
+  <circle cx="40" cy="52" r="2.5" fill="#e8b34a"/>
+</svg>

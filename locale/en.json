@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "v7 mind",
+    "description": "Nucleates recurring tool failures into one short reminder, and remembers which tool actually worked after the failing one. v7's river, dynamic thresholds, and internal pendulum decide when the session speaks up.",
+    "detail": "docs/DETAIL.md"
+  }
+}

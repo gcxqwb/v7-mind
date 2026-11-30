@@ -1,0 +1,55 @@
+# v7-mind：把会话事实喂给 v7 引擎，并把引擎的判断注入提示词。
+# 需要同时安装 v7-engine（MCP 服务）；没装或调用失败时会自动退回本地内核。
+- insert:
+    - id: v7-mind
+      name: 'v7-mind'
+      config:
+        # 桥接：调用的 MCP 工具名（v7-engine 提供）
+        tool: mcp__metabolism__tick
+        # 软路由：工具目录变化时推给引擎；引擎据此把"上次失败后换哪个成功过"附进提醒
+        setToolsTool: mcp__metabolism__set_tools
+        routing: true
+        # 同一句建议最多每隔几回合再注入一次（1 = 每回合都注入）
+        repeatTurns: 3
+        # 语气：把引擎的情绪读数翻译成"怎么说话"（只在档位变化时注入一句；false 可整体关掉）
+        style: true
+        # 守卫：真正会改变 DSH 行为的一条规则 —— 完全相同的调用刚失败过，就拦下来（false 关闭）
+        guard: true
+        # 拦截窗口（毫秒）：超过这个时间没再失败，就不再拦
+        guardMs: 180000
+        # 对话者情绪预测：只做行为推断，默认只展示、不改变行为
+        partner: true
+        partnerMinScore: 0.45
+        # 委托：低置信/工具失败时派一个子代理做独立复核（默认关——每个孩子都是一次完整模型调用）
+        delegate: false
+        delegateTo: max
+        # provider 名字由组合配置决定；留空则运行时按候选名探测
+        delegateProvider: ''
+        # 让复核用的子代理跑在另一个 preset 上（"选专家"——只有子代理层随时可选）
+        delegatePreset: ''
+        delegateCooldownMs: 600000
+        # 每个会话最多派几次复核（0 = 关闭；封顶防止连环烧 token）
+        delegateBudget: 3
+        # 置信低于它才触发"低置信"复核（引擎没证据时固定 0.5，不装确信）
+        delegateMinConfidence: 0.55
+        # 复核结论沉淀成技能：等它针对的工具被锚点接纳（assimilated）后才写进跨会话对策；
+        # 这里是候选结论的存活期（毫秒），超时未被证实就作废
+        delegateSkillTtlMs: 1800000
+        # 人可以直接用的会话命令（/v7 看状态、/v7 note 写对策、/v7 reset 重置）
+        command: true
+        commandName: v7
+        # 事件钩子失效时的兜底轮询间隔（毫秒）
+        pumpMs: 3000
+        bridge: true
+        # 心摆与河道（本地内核兜底时也是这套参数；引擎侧另有自己的默认值）
+        omega: 0.2
+        swingAmp: 0.45
+        river:
+          evaporate: 0.12
+          nucleateAt: 3
+          rainAt: 2.4
+          maxSegments: 8
+        reminder:
+          maxChars: 240
+          hotTurns: 2
+          maxPitfalls: 2

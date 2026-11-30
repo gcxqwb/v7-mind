@@ -1,0 +1,49 @@
+{
+  "name": "v7-mind",
+  "version": "0.1.0",
+  "description": "Converges recurring tool failures into one short reminder via a deterministic judgment engine (river, thresholds, pendulum), with evidence-gated delegate review and an unattributed-number claim scanner — zero extra LLM calls. · 把反复失败的工具收敛成一句短提醒，由确定性判断引擎（河道/阈值/心摆）驱动，带证据门控的复核与数字声明对账，零额外 LLM 调用。",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "agent",
+    "metacognition",
+    "self-evolution",
+    "evidence",
+    "tool-failure",
+    "reminder"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "kernel.js",
+    "primitives.js",
+    "partner.js",
+    "claimscan.js",
+    "metrics.generated.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node kernel.test.js && node partner.test.js && node claimscan.test.js && node plugin.smoke.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
